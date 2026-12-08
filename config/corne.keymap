@@ -4,3 +4,18 @@
 #include "../miryoku/custom_config.h"
 #include "../miryoku/mapping/42/corne.h"
 #include "../miryoku/miryoku.dtsi"
+
+// Windows-key home-row mods (A / O): longer hold time, and always type the
+// letter if another key was pressed within the last 150 ms (mid-word).
+/ {
+  behaviors {
+    u_mt_gui: u_mt_gui {
+      compatible = "zmk,behavior-hold-tap";
+      #binding-cells = <2>;
+      tapping-term-ms = <300>;
+      require-prior-idle-ms = <150>;
+      flavor = "tap-preferred";
+      bindings = <&kp>, <&kp>;
+    };
+  };
+};
