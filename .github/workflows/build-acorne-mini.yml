@@ -1,0 +1,36 @@
+# Ergomech ACorne mini (wireless, 5-column Corne, nice!nano v2 compatible)
+# Stock Miryoku, pinned to ZMK v0.3 (same as Ergomech's stock firmware).
+# Two display variants are built - flash the one matching your board:
+#   * nice!view (e-ink, memory-in-pixel)  -> "...nice_view..." artifacts
+#   * SSD1306 OLED (128x32)                -> "...kconfig_..." artifacts
+# Plus settings_reset for clearing bonds / pairing between halves.
+
+name: 'Build ACorne mini'
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-acorne-mini.yml'
+jobs:
+  nice_view:
+    uses: ./.github/workflows/main.yml
+    secrets: inherit
+    with:
+      board: '["nice_nano_v2"]'
+      shield: '["corne_left nice_view_adapter nice_view","corne_right nice_view_adapter nice_view"]'
+      branches: '["zmkfirmware/zmk/v0.3-branch"]'
+  oled:
+    uses: ./.github/workflows/main.yml
+    secrets: inherit
+    with:
+      board: '["nice_nano_v2"]'
+      shield: '["corne_left","corne_right"]'
+      kconfig: '["CONFIG_ZMK_DISPLAY=y"]'
+      branches: '["zmkfirmware/zmk/v0.3-branch"]'
+  settings_reset:
+    uses: ./.github/workflows/main.yml
+    secrets: inherit
+    with:
+      board: '["nice_nano_v2"]'
+      shield: '["settings_reset"]'
+      branches: '["zmkfirmware/zmk/v0.3-branch"]'
